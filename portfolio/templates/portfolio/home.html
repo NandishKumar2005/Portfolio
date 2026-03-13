@@ -1,0 +1,119 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Portfolio | {{ profile.name|default:"Home" }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">{{ profile.name|default:"Welcome" }}</h1>
+        <p class="lead mb-4 mx-auto" style="max-width: 800px;">
+            {{ profile.summary|default:"Energetic BE undergraduate student in Information Science Engineering with a solid foundation in programming and web development." }}
+        </p>
+        <div>
+            {% if profile.linkedin %}
+            <a href="{{ profile.linkedin }}" target="_blank" class="btn btn-outline-light btn-custom me-2"><i class="bi bi-linkedin"></i> LinkedIn</a>
+            {% endif %}
+            {% if profile.github %}
+            <a href="{{ profile.github }}" target="_blank" class="btn btn-outline-light btn-custom me-2"><i class="bi bi-github"></i> GitHub</a>
+            {% endif %}
+            <a href="{% url 'download_resume' %}" class="btn btn-primary btn-custom"><i class="bi bi-download"></i> Download Resume</a>
+        </div>
+    </div>
+</section>
+
+<div class="container mt-5">
+
+    <!-- Skills Section -->
+    <section id="skills" class="mb-5">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="row g-4">
+            {% for category in skill_categories %}
+            <div class="col-md-6">
+                <div class="card h-100 p-4">
+                    <h5 class="card-title text-primary mb-3">{{ category.name }}</h5>
+                    <div>
+                        {% for skill in category.skills_list %}
+                        <span class="badge-skill">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No skills recorded yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="mb-5">
+        <h2 class="section-title">Work History</h2>
+        <div class="row">
+            <div class="col-12">
+                {% for exp in experiences %}
+                <div class="card mb-3 p-4">
+                    <div class="d-flex justify-content-between align-items-sm-center flex-column flex-sm-row mb-2">
+                        <h4 class="mb-0 text-white">{{ exp.title }}</h4>
+                        <span class="badge bg-secondary">{{ exp.date_range }}</span>
+                    </div>
+                    <h6 class="text-primary">{{ exp.company }}</h6>
+                    {% if exp.description %}
+                    <p class="mt-2">{{ exp.description }}</p>
+                    {% endif %}
+                    {% if exp.link %}
+                    <a href="{{ exp.link }}" target="_blank" class="btn btn-sm btn-outline-primary mt-2" style="width: fit-content;">View Link <i class="bi bi-box-arrow-up-right"></i></a>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p>No experience recorded yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="mb-5">
+        <h2 class="section-title">Academic Projects</h2>
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6">
+                <div class="card h-100 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="mb-0 text-white">{{ project.name }}</h4>
+                        {% if project.date %}
+                        <span class="text-muted small">{{ project.date }}</span>
+                        {% endif %}
+                    </div>
+                    <h6 class="text-info">{{ project.tagline }}</h6>
+                    <p class="mt-3">{{ project.description|linebreaksbr }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p>No projects recorded yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="mb-5">
+        <h2 class="section-title">Education</h2>
+        <div class="row">
+            <div class="col-12">
+                {% for edu in educations %}
+                <div class="card mb-3 p-4">
+                    <div class="d-flex justify-content-between align-items-sm-center flex-column flex-sm-row mb-2">
+                        <h4 class="mb-0 text-white">{{ edu.degree }}</h4>
+                        <span class="badge bg-secondary">{{ edu.date_range }}</span>
+                    </div>
+                    <h5 class="text-primary">{{ edu.institution }}</h5>
+                    <p class="mb-0 fw-bold">Score / Rank: <span class="text-light">{{ edu.score }}</span></p>
+                </div>
+                {% empty %}
+                <p>No education recorded yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
